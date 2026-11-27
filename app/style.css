@@ -1,0 +1,235 @@
+/* DealHunt look: one accent only — electric orange. Gold appears in
+   exactly two places: the "verified" badge and the #1 rank badge.
+   System fonts only, so the first load stays tiny and nothing is fetched. */
+
+:root {
+  --ink: #191817;
+  --muted: #6b6560;
+  --line: #e4ddd4;
+  --paper: #fffaf3;
+  --card: #ffffff;
+  --accent: #ff4d00;
+  --accent-text: #d63e00;
+  --accent-light: #ff8a4d;
+  --gold: #e8a90c;
+  --gold-ink: #221c05;
+  --green: #0b5d3b;
+  --blue: #14508c;
+  --grey: #6b6560;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+a { color: var(--accent-text); }
+
+.topbar {
+  background: #191817;
+  color: #fffaf3;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  align-items: baseline;
+}
+
+.topbar a { color: var(--accent-light); text-decoration: none; font-weight: 800; font-size: 22px; }
+.topbar .tag { font-size: 14px; color: #e8e0d5; }
+.topbar .when { margin-left: auto; font-size: 13px; color: #cfc6b8; }
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 8px 20px 48px;
+}
+
+h1 { font-size: 30px; line-height: 1.2; margin: 18px 0 6px; }
+h2 { font-size: 21px; margin: 28px 0 8px; }
+h3 { font-size: 18px; margin: 6px 0; line-height: 1.35; }
+h3 a { color: var(--ink); text-decoration: none; }
+h3 a:hover { text-decoration: underline; }
+
+.lede { font-size: 17px; color: #3d3a37; max-width: 72ch; }
+
+/* Gold is used only here (verified badge) and on the #1 rank badge. */
+.verified, .rank1 {
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.rank1 { font-size: 12px; }
+
+/* Hero: the #1 deal, with its whole verification story on show — sale
+   price, usual price, verdict, when it was checked and where it was read.
+   This is the first thing a screenshot of the board shows. */
+.hero {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px 12px;
+  margin: 16px 0 4px;
+}
+.hero-badges { margin: 0 0 6px; display: flex; gap: 8px; flex-wrap: wrap; }
+.hero h2 { margin: 2px 0 6px; font-size: 23px; }
+.hero h2 a { color: var(--ink); text-decoration: none; }
+.hero h2 a:hover { text-decoration: underline; }
+.hero .price strong { font-size: 34px; }
+.hero .evidence { font-size: 15px; }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 14px 0 6px;
+}
+
+.toolbar label { font-size: 13px; font-weight: 700; color: var(--muted); display: grid; gap: 3px; }
+.toolbar input, .toolbar select {
+  font: inherit;
+  font-weight: 400;
+  color: var(--ink);
+  padding: 7px 9px;
+  border: 1px solid #c9c0b4;
+  border-radius: 6px;
+  background: #fff;
+  min-width: 150px;
+}
+.toolbar input[type="search"] { min-width: 220px; }
+
+.count { color: var(--muted); font-size: 14px; }
+
+.compare {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 10px;
+  padding: 4px 16px 14px;
+  margin: 22px 0 20px;
+}
+.compare h2 { margin-top: 10px; }
+.compare table { border-collapse: collapse; width: 100%; }
+.compare th, .compare td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px 12px;
+  display: flex;
+  flex-direction: column;
+}
+/* The product visual is drawn here, not photographed: a single-letter
+   monogram tile in the one accent colour. No store photos anywhere. */
+.card-head { display: flex; gap: 12px; align-items: flex-start; }
+.thumb {
+  flex: 0 0 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #fff;
+  font-size: 22px;
+  font-weight: 800;
+  border-radius: 8px;
+}
+.card-head-text { min-width: 0; }
+.card-top { display: flex; justify-content: space-between; gap: 10px; margin: 2px 0 0; font-size: 13px; }
+.cat { font-weight: 700; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
+.store { font-weight: 700; }
+.price { font-size: 17px; margin: 8px 0 0; }
+.price strong { font-size: 26px; color: var(--accent); }
+.price s { color: var(--muted); }
+.off {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.save { margin: 2px 0 8px; font-size: 14px; color: var(--ink); font-weight: 700; }
+.verdict {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  color: #fff;
+}
+.verdict-new-low { background: var(--green); }
+.verdict-strong { background: var(--blue); }
+.verdict-routine { background: var(--grey); }
+.evidence { font-size: 14px; color: #3d3a37; margin: 8px 0; }
+.meta { font-size: 12.5px; color: var(--muted); margin: auto 0 10px; }
+.buy {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 7px;
+}
+.buy:hover { filter: brightness(1.1); }
+
+.method { border-top: 1px solid var(--line); margin-top: 30px; }
+.method li { margin-bottom: 6px; }
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.facts dt { font-weight: 700; }
+.facts dd { margin: 0; }
+.facts strong { font-size: 22px; color: var(--accent); }
+.hint { color: var(--muted); font-size: 14px; }
+.note { color: var(--muted); font-size: 14px; }
+
+.empty { grid-column: 1 / -1; font-size: 17px; }
+
+footer {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+  color: var(--muted);
+  font-size: 13.5px;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 640px) {
+  h1 { font-size: 24px; }
+  .topbar .when { margin-left: 0; }
+  .toolbar input[type="search"] { min-width: 0; width: 100%; }
+  .toolbar label { flex: 1 1 44%; }
+  .facts { grid-template-columns: 1fr; gap: 0; }
+  .facts dd { margin-bottom: 8px; }
+  .hero .price strong { font-size: 28px; }
+}
