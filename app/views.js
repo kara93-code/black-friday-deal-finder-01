@@ -27,25 +27,23 @@ export function dealCard(d) {
     </div>
   </div>
   <p class="price"><strong>${usd(d.price)}</strong> <s>${usd(d.was)}</s> <span class="off">${percentOff(d)}% off</span></p>
-  <p class="save">You save ${usd(saved(d))}</p>
-  <p>${verdictPill(d)} ${verifiedBadge()}</p>
+  <p class="verdict-row">${verdictPill(d)} ${verifiedBadge()}</p>
   <p class="evidence">${escape(d.evidence)}</p>
   <p class="meta">Checked ${day(d.checked)} · ${escape(d.source)}</p>
   <p><a class="buy" href="${escape(d.url)}" rel="noopener">View at ${escape(d.store)} ↗</a></p>
 </article>`;
 }
 
-// The #1 deal by discount, with its whole verification story on show:
-// sale price, usual price, verdict, when checked, where read. This sits
-// at the top of the board so the first screenshot proves the deal.
+// The #1 deal by discount as a slim strip: badges, sale price, usual
+// price, verdict, when checked, where read. The full evidence stays on
+// the #1 card itself and on the deal page — the strip stays short so the
+// grid of complete cards fits in the first screenshot below it.
 export function heroDeal(d) {
   return `<section class="hero">
   <p class="hero-badges"><span class="rank1">#1 BEST DEAL</span> ${verifiedBadge()}</p>
   <h2><a href="#/deal/${encodeURIComponent(d.id)}">${escape(d.title)}</a></h2>
   <p class="price"><strong>${usd(d.price)}</strong> <s>${usd(d.was)}</s> <span class="off">${percentOff(d)}% off</span></p>
-  <p class="save">You save ${usd(saved(d))}</p>
-  <p>${verdictPill(d)} <span class="hint">${escape(VERDICTS[d.verdict].hint)}</span></p>
-  <p class="evidence">${escape(d.evidence)}</p>
+  <p class="verdict-row">${verdictPill(d)} <span class="hint">${escape(VERDICTS[d.verdict].hint)}</span></p>
   <p class="meta">Checked ${day(d.checked)} · ${escape(d.source)} · ${escape(d.store)}</p>
 </section>`;
 }
@@ -102,7 +100,7 @@ export function compareTable() {
 export function listPage(state, shown, top) {
   const total = deals.length;
   return `<h1>Black Friday deals, checked today</h1>
-<p class="lede">${total} real deals at Amazon, Best Buy and Walmart. Every price was read on 27 Nov 2026 at the store or in a deals source that names the store — no invented prices, no stale sales.</p>
+<p class="lede">${total} real deals at Amazon, Best Buy and Walmart — every price read on 27 Nov 2026, no invented prices, no stale sales.</p>
 ${top ? heroDeal(top) : ""}
 ${toolbar(state)}
 <p class="count" id="count">Showing <strong>${shown.length}</strong> of ${total} deals</p>

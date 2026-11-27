@@ -46,16 +46,19 @@ a { color: var(--accent-text); }
 main {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 8px 20px 48px;
+  padding: 4px 20px 48px;
 }
 
-h1 { font-size: 30px; line-height: 1.2; margin: 18px 0 6px; }
+h1 { font-size: 28px; line-height: 1.2; margin: 6px 0 4px; }
 h2 { font-size: 21px; margin: 28px 0 8px; }
-h3 { font-size: 18px; margin: 6px 0; line-height: 1.35; }
+h3 { font-size: 16px; margin: 4px 0; line-height: 1.35; }
 h3 a { color: var(--ink); text-decoration: none; }
 h3 a:hover { text-decoration: underline; }
 
-.lede { font-size: 17px; color: #3d3a37; max-width: 72ch; }
+/* The lede and the count line are plain <p>s: without these, the
+   browser's default 1em paragraph margins add ~32px of dead space
+   above the grid in each, pushing the cards below the first screenshot. */
+.lede { font-size: 17px; color: #3d3a37; max-width: 72ch; margin: 0 0 4px; }
 
 /* Gold is used only here (verified badge) and on the #1 rank badge. */
 .verified, .rank1 {
@@ -70,33 +73,33 @@ h3 a:hover { text-decoration: underline; }
 }
 .rank1 { font-size: 12px; }
 
-/* Hero: the #1 deal, with its whole verification story on show — sale
-   price, usual price, verdict, when it was checked and where it was read.
-   This is the first thing a screenshot of the board shows. */
+/* Hero: the #1 deal as a slim strip — badges, sale price, usual price,
+   verdict, when checked and where read. The full evidence stays on the
+   #1 card itself and on the deal page. Slim on purpose: the grid of
+   complete cards must fit in the first screenshot below it. */
 .hero {
   background: var(--card);
   border: 1px solid var(--line);
   border-top: 4px solid var(--accent);
   border-radius: 10px;
-  padding: 14px 18px 12px;
-  margin: 16px 0 4px;
+  padding: 6px 16px 6px;
+  margin: 10px 0 4px;
 }
 .hero-badges { margin: 0 0 6px; display: flex; gap: 8px; flex-wrap: wrap; }
-.hero h2 { margin: 2px 0 6px; font-size: 23px; }
+.hero h2 { margin: 2px 0 6px; font-size: 20px; }
 .hero h2 a { color: var(--ink); text-decoration: none; }
 .hero h2 a:hover { text-decoration: underline; }
-.hero .price strong { font-size: 34px; }
-.hero .evidence { font-size: 15px; }
+.hero .price strong { font-size: 28px; }
 
 .toolbar {
   display: flex;
   flex-wrap: wrap;
   gap: 10px 14px;
-  padding: 14px;
+  padding: 6px 14px;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 10px;
-  margin: 14px 0 6px;
+  margin: 10px 0 6px;
 }
 
 .toolbar label { font-size: 13px; font-weight: 700; color: var(--muted); display: grid; gap: 3px; }
@@ -112,7 +115,7 @@ h3 a:hover { text-decoration: underline; }
 }
 .toolbar input[type="search"] { min-width: 220px; }
 
-.count { color: var(--muted); font-size: 14px; }
+.count { color: var(--muted); font-size: 14px; margin: 6px 0 10px; }
 
 .compare {
   background: var(--card);
@@ -136,7 +139,7 @@ h3 a:hover { text-decoration: underline; }
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 10px;
-  padding: 14px 16px 12px;
+  padding: 10px 14px 10px;
   display: flex;
   flex-direction: column;
 }
@@ -144,13 +147,13 @@ h3 a:hover { text-decoration: underline; }
    monogram tile in the one accent colour. No store photos anywhere. */
 .card-head { display: flex; gap: 12px; align-items: flex-start; }
 .thumb {
-  flex: 0 0 44px;
-  height: 44px;
+  flex: 0 0 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   background: var(--accent);
   color: #fff;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 800;
   border-radius: 8px;
 }
@@ -158,7 +161,7 @@ h3 a:hover { text-decoration: underline; }
 .card-top { display: flex; justify-content: space-between; gap: 10px; margin: 2px 0 0; font-size: 13px; }
 .cat { font-weight: 700; color: var(--accent-text); text-transform: uppercase; letter-spacing: 0.04em; }
 .store { font-weight: 700; }
-.price { font-size: 17px; margin: 8px 0 0; }
+.price { font-size: 17px; margin: 4px 0 0; }
 .price strong { font-size: 26px; color: var(--accent); }
 .price s { color: var(--muted); }
 .off {
@@ -182,15 +185,19 @@ h3 a:hover { text-decoration: underline; }
 .verdict-new-low { background: var(--green); }
 .verdict-strong { background: var(--blue); }
 .verdict-routine { background: var(--grey); }
-.evidence { font-size: 14px; color: #3d3a37; margin: 8px 0; }
-.meta { font-size: 12.5px; color: var(--muted); margin: auto 0 10px; }
+/* The verdict row is a plain <p>: without this, the browser's default
+   1em paragraph margins add ~32px of dead space in every card and in
+   the hero, pushing the grid below the first screenshot. */
+.verdict-row { margin: 0 0 8px; }
+.evidence { font-size: 13.5px; color: #3d3a37; margin: 6px 0; }
+.meta { font-size: 12.5px; color: var(--muted); margin: auto 0 8px; }
 .buy {
   display: inline-block;
   background: var(--accent);
   color: #fff;
   font-weight: 700;
   text-decoration: none;
-  padding: 8px 14px;
+  padding: 6px 12px;
   border-radius: 7px;
 }
 .buy:hover { filter: brightness(1.1); }
