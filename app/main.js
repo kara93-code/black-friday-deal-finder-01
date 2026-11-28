@@ -48,12 +48,6 @@ function applyFilters(state) {
   return shown.sort(by[state.sort] || by.discount);
 }
 
-// The #1 deal on the board is the biggest discount overall: it fronts
-// the board as the hero, with its verification on show.
-function topDeal() {
-  return [...deals].sort((a, b) => percentOff(b) - percentOff(a))[0];
-}
-
 function writeHash(state) {
   const params = new URLSearchParams();
   if (state.q) params.set("q", state.q);
@@ -85,7 +79,7 @@ function bindToolbar(state) {
 
 function renderBoard(state, bind) {
   const shown = applyFilters(state);
-  app.innerHTML = listPage(state, shown, topDeal());
+  app.innerHTML = listPage(state, shown);
   const count = document.getElementById("count");
   if (count) count.innerHTML = `Showing <strong>${shown.length}</strong> of ${deals.length} deals`;
   if (bind) bindToolbar(state);

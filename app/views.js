@@ -16,7 +16,7 @@ export function verifiedBadge() {
   return `<span class="verified">✓ VERIFIED 27 NOV 2026</span>`;
 }
 
-export function dealCard(d) {
+export function dealCard(d, isTop) {
   const initial = escape(d.category.charAt(0));
   return `<article class="card">
   <div class="card-head">
@@ -27,25 +27,11 @@ export function dealCard(d) {
     </div>
   </div>
   <p class="price"><strong>${usd(d.price)}</strong> <s>${usd(d.was)}</s> <span class="off">${percentOff(d)}% off</span></p>
-  <p class="verdict-row">${verdictPill(d)} ${verifiedBadge()}</p>
+  <p class="verdict-row">${isTop ? '<span class="rank1">#1 BEST DEAL</span> ' : ""}${verdictPill(d)} ${verifiedBadge()}</p>
   <p class="evidence">${escape(d.evidence)}</p>
   <p class="meta">Checked ${day(d.checked)} · ${escape(d.source)}</p>
   <p><a class="buy" href="${escape(d.url)}" rel="noopener">View at ${escape(d.store)} ↗</a></p>
 </article>`;
-}
-
-// The #1 deal by discount as a slim strip: badges, sale price, usual
-// price, verdict, when checked, where read. The full evidence stays on
-// the #1 card itself and on the deal page — the strip stays short so the
-// grid of complete cards fits in the first screenshot below it.
-export function heroDeal(d) {
-  return `<section class="hero">
-  <p class="hero-badges"><span class="rank1">#1 BEST DEAL</span> ${verifiedBadge()}</p>
-  <h2><a href="#/deal/${encodeURIComponent(d.id)}">${escape(d.title)}</a></h2>
-  <p class="price"><strong>${usd(d.price)}</strong> <s>${usd(d.was)}</s> <span class="off">${percentOff(d)}% off</span></p>
-  <p class="verdict-row">${verdictPill(d)} <span class="hint">${escape(VERDICTS[d.verdict].hint)}</span></p>
-  <p class="meta">Checked ${day(d.checked)} · ${escape(d.source)} · ${escape(d.store)}</p>
-</section>`;
 }
 
 export function toolbar(state) {
@@ -69,7 +55,6 @@ export function toolbar(state) {
       ["discount", "Biggest discount first"],
       ["saving", "Biggest saving ($) first"],
       ["price", "Lowest price first"],
-      ["verdict", "New lows first"],
     ]
       .map(
         ([v, label]) =>
@@ -97,14 +82,39 @@ export function compareTable() {
 </section>`;
 }
 
-export function listPage(state, shown, top) {
+// The board is a verdict ledger, not a discount ranking: NEW LOW first,
+// then STRONG PRICE, then ROUTINE SALE. Inside each verdict the cards
+// keep the sort the toolbar picked (biggest discount by default). No
+// single hero: the #1 deal by discount carries the gold #1 badge on its
+// own card, and every card carries the gold VERIFIED badge. A verdict
+// with no matching deal renders no section at all.
+const SECTION_ORDER = ["new-low", "strong", "routine"];
+const SECTION_TITLES = {
+  "new-low": "New lows",
+  strong: "Strong prices",
+  routine: "Routine sales",
+};
+
+export function listPage(state, shown) {
   const total = deals.length;
-  return `<h1>Black Friday deals, checked today</h1>
-<p class="lede">${total} real deals at Amazon, Best Buy and Walmart — every price read on 27 Nov 2026, no invented prices, no stale sales.</p>
-${top ? heroDeal(top) : ""}
+  const top = [...deals].sort((a, b) => percentOff(b) - percentOff(a))[0];
+  const sections = SECTION_ORDER.map((v) => ({
+    verdict: v,
+    cards: shown.filter((d) => d.verdict === v),
+  })).filter((s) => s.cards.length > 0);
+  return `<h1>Black Friday deals, checked — what's actually a deal</h1>
+<p class="lede">Every deal is judged first: NEW LOW is the cheapest price ever seen, STRONG PRICE is a real cut worth buying, ROUTINE SALE is a small or ordinary cut. ${total} real deals at Amazon, Best Buy and Walmart — every price read on 27 Nov 2026, no invented prices, no stale sales.</p>
 ${toolbar(state)}
 <p class="count" id="count">Showing <strong>${shown.length}</strong> of ${total} deals</p>
-<div class="grid" id="grid">${shown.map(dealCard).join("") || '<p class="empty">No deal matches those filters. Clear the search or lower the discount.</p>'}</div>
+${sections
+  .map(
+    (s) => `<section class="verdict-section">
+  <h2>${verdictPill({ verdict: s.verdict })} ${SECTION_TITLES[s.verdict]}</h2>
+  <p class="section-note">${escape(VERDICTS[s.verdict].hint)}.</p>
+  <div class="grid" id="grid-${s.verdict}">${s.cards.map((d) => dealCard(d, d.id === top.id)).join("")}</div>
+</section>`,
+  )
+  .join("") || '<p class="empty">No deal matches those filters. Clear the search or lower the discount.</p>'}
 ${compareTable()}
 <section class="method">
   <h2>How we check a deal</h2>

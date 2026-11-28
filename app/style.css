@@ -73,23 +73,12 @@ h3 a:hover { text-decoration: underline; }
 }
 .rank1 { font-size: 12px; }
 
-/* Hero: the #1 deal as a slim strip — badges, sale price, usual price,
-   verdict, when checked and where read. The full evidence stays on the
-   #1 card itself and on the deal page. Slim on purpose: the grid of
-   complete cards must fit in the first screenshot below it. */
-.hero {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-top: 4px solid var(--accent);
-  border-radius: 10px;
-  padding: 6px 16px 6px;
-  margin: 10px 0 4px;
-}
-.hero-badges { margin: 0 0 6px; display: flex; gap: 8px; flex-wrap: wrap; }
-.hero h2 { margin: 2px 0 6px; font-size: 20px; }
-.hero h2 a { color: var(--ink); text-decoration: none; }
-.hero h2 a:hover { text-decoration: underline; }
-.hero .price strong { font-size: 28px; }
+/* Verdict sections: the board is a verdict ledger, not a discount
+   ranking. Each section header carries its verdict pill and the
+   verdict's one-line meaning; a verdict with no matching deal renders
+   no section at all. */
+.verdict-section h2 { margin: 20px 0 2px; font-size: 20px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.section-note { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
 
 .toolbar {
   display: flex;
@@ -173,7 +162,6 @@ h3 a:hover { text-decoration: underline; }
   border-radius: 20px;
   white-space: nowrap;
 }
-.save { margin: 2px 0 8px; font-size: 14px; color: var(--ink); font-weight: 700; }
 .verdict {
   font-size: 12px;
   font-weight: 800;
@@ -186,8 +174,8 @@ h3 a:hover { text-decoration: underline; }
 .verdict-strong { background: var(--blue); }
 .verdict-routine { background: var(--grey); }
 /* The verdict row is a plain <p>: without this, the browser's default
-   1em paragraph margins add ~32px of dead space in every card and in
-   the hero, pushing the grid below the first screenshot. */
+   1em paragraph margins add ~32px of dead space in every card, pushing
+   the grid below the first screenshot. */
 .verdict-row { margin: 0 0 8px; }
 .evidence { font-size: 13.5px; color: #3d3a37; margin: 6px 0; }
 .meta { font-size: 12.5px; color: var(--muted); margin: auto 0 8px; }
@@ -238,5 +226,4 @@ footer {
   .toolbar label { flex: 1 1 44%; }
   .facts { grid-template-columns: 1fr; gap: 0; }
   .facts dd { margin-bottom: 8px; }
-  .hero .price strong { font-size: 28px; }
 }

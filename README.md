@@ -24,19 +24,20 @@ No build step, no network requests: the site is static files under `app/`
 
 - 24 deals across 12 categories (Audio, Laptops, TVs, Gaming, Wearables,
   Smart home, Kitchen, Home, Toys, Tablets, E-readers, Storage) and 3 stores.
-- Search + filters that work: text search, category, store, minimum
-  discount — the filter state lives in the hash, so a filtered view has
-  its own address (for example `#/?q=headphones&min=40`).
-- Sorting: biggest discount, biggest saving in dollars, lowest price,
-  or new lows first.
+- The board is a verdict ledger, not a discount ranking: NEW LOW first
+  (the cheapest price ever seen), then STRONG PRICE, then ROUTINE
+  SALE. Inside each verdict the cards sort by biggest discount,
+  biggest saving in dollars, or lowest price — the sort state lives
+  in the hash, so a filtered view has its own address (for example
+  `#/?q=headphones&min=40`).
 - Every deal card shows the product, store, sale price, usual price,
-  discount, saving, an honest verdict (NEW LOW / STRONG PRICE /
+  discount, an honest verdict (NEW LOW / STRONG PRICE /
   ROUTINE SALE) with its evidence, when the price was checked, its
   source, and a link to the product at its store.
-- A hero at the top of the board: the #1 deal by discount (Shark
-  PowerDetect, 60% off) with its whole verification story on show —
-  sale price, usual price, verdict, check time and source — plus a
-  gold VERIFIED badge on every card. Gold appears nowhere else.
+- No single hero: the #1 deal by discount (Shark PowerDetect, 60% off)
+  carries the gold #1 BEST DEAL badge on its own card in the STRONG
+  PRICE section, and every card carries a gold VERIFIED badge. Gold
+  appears nowhere else.
 - One accent only: electric orange. Product visuals are drawn on the
   page (a one-letter monogram tile per category), never photographed
   from a store.
@@ -47,14 +48,18 @@ No build step, no network requests: the site is static files under `app/`
 
 ## Example output
 
-Open the board sorted by biggest discount: the Shark PowerDetect vacuum
-tops it at 60% off ($199.99, was $499.99, Best Buy). Search “headphones”
-with a 40% minimum discount and the Bose QuietComfort (2nd Gen) at $199
-(was $359, NEW LOW) and Sony WH-1000XM5 at $169.99 (was $398) are the
-two that remain. Open `#/deal/airpods-pro-3` and the detail page reads:
-$149, usually $249, 40% off, NEW LOW — lowest price ever, $20 under the
-previous low of $169 — checked 27 Nov 2026, read in 9to5Toys, MacRumors
-and CNN Underscored.
+Open the board: the NEW LOW section leads with the AirPods Pro 3 at
+$149 (was $249, 40% off) and the Bose QuietComfort (2nd Gen) at $199
+(was $359, 45% off). The Shark PowerDetect vacuum (60% off, $199.99,
+was $499.99, Best Buy) carries the gold #1 BEST DEAL badge as the
+first card of the STRONG PRICE section. Search “headphones” with a 40%
+minimum discount and 3 deals remain: the Bose QuietComfort (2nd Gen)
+under NEW LOW, then the Sony WH-1000XM5 at $169.99 (was $398) and the
+JLab JBuds Lux ANC at $48.99 (was $99.99) under STRONG PRICE. Open
+`#/deal/airpods-pro-3` and the detail page reads: $149, usually $249,
+40% off, NEW LOW — lowest price ever, $20 under the previous low of
+$169 — checked 27 Nov 2026, read in 9to5Toys, MacRumors and CNN
+Underscored.
 
 ## Hand in
 
@@ -64,7 +69,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
 Screenshots (4 JPEGs, each under 256 KiB): `1-deals.jpg` is the cover
-(1280×800 board, sorted by biggest discount), `2-filtered.jpg` is the
+(1280×800 board, verdict sections with NEW LOW first), `2-filtered.jpg` is the
 same board searched for “headphones” with a 40% minimum discount,
 `3-deal.jpg` is the AirPods Pro 3 detail page, and `4-phone.jpg` is a
 390×844 phone view of the board.
